@@ -2245,7 +2245,7 @@ h2 em {
   }
 
   .hero::before {
-    background: linear-gradient(90deg, rgba(228, 244, 252, .62), rgba(228, 244, 252, .56));
+    background: linear-gradient(90deg, rgba(228, 244, 252, .46), rgba(228, 244, 252, .4));
   }
 
   .intro::before {
@@ -2257,7 +2257,7 @@ h2 em {
   }
 
   .hero-background {
-    object-position: 56% center;
+    object-position: var(--hero-background-position, 44%) center;
   }
 
   .intro-background {

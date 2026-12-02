@@ -1,6 +1,66 @@
 const mobileNavigationQuery = window.matchMedia("(max-width: 680px)");
 const mobileNavigationToggle = document.querySelector(".menu-toggle");
 const primaryNavigation = document.querySelector("#primary-navigation");
+const heroBackground = document.querySelector(".hero-background");
+
+if (heroBackground) {
+  const heroPositionKeyframes = [
+    { time: 0, position: 44 },
+    { time: 1.5, position: 30 },
+    { time: 2.5, position: 32 },
+    { time: 3.5, position: 50 },
+    { time: 5, position: 44 }
+  ];
+
+  let heroPositionFrame;
+
+  const updateHeroPosition = () => {
+    if (!mobileNavigationQuery.matches || !heroBackground.duration) return;
+
+    const time = heroBackground.currentTime;
+    const nextFrameIndex = heroPositionKeyframes.findIndex((frame) => frame.time >= time);
+    const previousFrame = heroPositionKeyframes[Math.max(0, nextFrameIndex - 1)];
+    const nextFrame = heroPositionKeyframes[nextFrameIndex] ?? previousFrame;
+    const progress = nextFrame.time === previousFrame.time
+      ? 0
+      : (time - previousFrame.time) / (nextFrame.time - previousFrame.time);
+    const position = previousFrame.position + (nextFrame.position - previousFrame.position) * progress;
+
+    heroBackground.style.setProperty("--hero-background-position", `${position}%`);
+  };
+
+  const animateHeroPosition = () => {
+    updateHeroPosition();
+    heroPositionFrame = requestAnimationFrame(animateHeroPosition);
+  };
+
+  const startHeroPositionAnimation = () => {
+    if (mobileNavigationQuery.matches && !heroBackground.paused && heroPositionFrame === undefined) {
+      heroPositionFrame = requestAnimationFrame(animateHeroPosition);
+    }
+  };
+
+  const stopHeroPositionAnimation = () => {
+    if (heroPositionFrame !== undefined) {
+      cancelAnimationFrame(heroPositionFrame);
+      heroPositionFrame = undefined;
+    }
+    updateHeroPosition();
+  };
+
+  heroBackground.addEventListener("play", startHeroPositionAnimation);
+  heroBackground.addEventListener("pause", stopHeroPositionAnimation);
+  heroBackground.addEventListener("loadedmetadata", updateHeroPosition);
+  mobileNavigationQuery.addEventListener("change", () => {
+    if (mobileNavigationQuery.matches) {
+      startHeroPositionAnimation();
+    } else {
+      stopHeroPositionAnimation();
+    }
+  });
+  updateHeroPosition();
+  startHeroPositionAnimation();
+}
 
 const pageProgress = document.createElement("div");
 const pageProgressFill = document.createElement("span");
