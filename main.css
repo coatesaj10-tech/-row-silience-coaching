@@ -700,6 +700,20 @@ h2 em {
   color: var(--forest);
 }
 
+.testimonial-photo {
+  height: clamp(240px, 31vw, 360px);
+  margin: 0;
+  overflow: hidden;
+}
+
+.testimonial-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
 .testimonial-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -745,8 +759,28 @@ h2 em {
   min-height: calc(100vh - 120px);
 }
 
+.testimonials-page .testimonials-section {
+  isolation: auto;
+  overflow: visible;
+  background: var(--paper);
+}
+
+.testimonials-page .testimonials-section::before,
+.testimonials-page .testimonials-section::after {
+  display: none;
+}
+
+.testimonials-page .testimonials-heading {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr);
+}
+
 .testimonials-page .testimonials-heading h1 {
   font-size: clamp(48px, 5.6vw, 72px);
+}
+
+.testimonials-page .testimonial-card {
+  background: var(--cream);
+  backdrop-filter: none;
 }
 
 .testimonials-page .testimonials-more {
@@ -1344,6 +1378,7 @@ h2 em {
 .about-section .founder-profile img {
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
   aspect-ratio: 3 / 4;
 }
 
@@ -2566,6 +2601,10 @@ h2 em {
     grid-template-columns: 1fr;
     gap: 18px;
     margin: 37px 0 28px;
+  }
+
+  .testimonials-page .testimonials-heading {
+    grid-template-columns: 1fr;
   }
 
   .testimonials-heading h1,
