@@ -8,23 +8,58 @@ if (heroBackground) {
     { time: 0, position: 44 },
     { time: 1.5, position: 30 },
     { time: 2.5, position: 32 },
-    { time: 3.5, position: 50 },
-    { time: 5, position: 44 }
+    { time: 3.5, position: 50 }
   ];
 
   let heroPositionFrame;
 
+  const getPositionSlope = (index, duration) => {
+    const previousIndex = (index - 1 + heroPositionKeyframes.length) % heroPositionKeyframes.length;
+    const nextIndex = (index + 1) % heroPositionKeyframes.length;
+    const currentFrame = heroPositionKeyframes[index];
+    const previousFrame = heroPositionKeyframes[previousIndex];
+    const nextFrame = heroPositionKeyframes[nextIndex];
+    const previousTime = previousFrame.time >= currentFrame.time
+      ? previousFrame.time - duration
+      : previousFrame.time;
+    const nextTime = nextFrame.time <= currentFrame.time
+      ? nextFrame.time + duration
+      : nextFrame.time;
+
+    return (nextFrame.position - previousFrame.position) / (nextTime - previousTime);
+  };
+
   const updateHeroPosition = () => {
     if (!mobileNavigationQuery.matches || !heroBackground.duration) return;
 
-    const time = heroBackground.currentTime;
-    const nextFrameIndex = heroPositionKeyframes.findIndex((frame) => frame.time >= time);
-    const previousFrame = heroPositionKeyframes[Math.max(0, nextFrameIndex - 1)];
-    const nextFrame = heroPositionKeyframes[nextFrameIndex] ?? previousFrame;
-    const progress = nextFrame.time === previousFrame.time
-      ? 0
-      : (time - previousFrame.time) / (nextFrame.time - previousFrame.time);
-    const position = previousFrame.position + (nextFrame.position - previousFrame.position) * progress;
+    const duration = heroBackground.duration;
+    const time = heroBackground.currentTime % duration;
+    let nextFrameIndex = heroPositionKeyframes.findIndex((frame) => frame.time >= time);
+    if (nextFrameIndex === -1) nextFrameIndex = 0;
+
+    const previousFrameIndex = (nextFrameIndex - 1 + heroPositionKeyframes.length) % heroPositionKeyframes.length;
+    const previousFrame = heroPositionKeyframes[previousFrameIndex];
+    const nextFrame = heroPositionKeyframes[nextFrameIndex];
+    let previousTime = previousFrame.time;
+    let nextTime = nextFrame.time;
+    if (previousFrameIndex > nextFrameIndex) {
+      if (time <= nextFrame.time) {
+        previousTime -= duration;
+      } else {
+        nextTime += duration;
+      }
+    }
+    const segmentDuration = nextTime - previousTime;
+    const progress = (time - previousTime) / segmentDuration;
+    const startSlope = getPositionSlope(previousFrameIndex, duration);
+    const endSlope = getPositionSlope(nextFrameIndex, duration);
+    const progressSquared = progress * progress;
+    const progressCubed = progressSquared * progress;
+    const position =
+      (2 * progressCubed - 3 * progressSquared + 1) * previousFrame.position +
+      (progressCubed - 2 * progressSquared + progress) * segmentDuration * startSlope +
+      (-2 * progressCubed + 3 * progressSquared) * nextFrame.position +
+      (progressCubed - progressSquared) * segmentDuration * endSlope;
 
     heroBackground.style.setProperty("--hero-background-position", `${position}%`);
   };
