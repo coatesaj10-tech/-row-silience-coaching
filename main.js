@@ -2,6 +2,7 @@ const mobileNavigationQuery = window.matchMedia("(max-width: 680px)");
 const mobileNavigationToggle = document.querySelector(".menu-toggle");
 const primaryNavigation = document.querySelector("#primary-navigation");
 const heroBackground = document.querySelector(".hero-background");
+const heroLoopPoster = document.querySelector(".hero-loop-poster");
 
 if (heroBackground) {
   const heroPositionKeyframes = [
@@ -12,6 +13,20 @@ if (heroBackground) {
   ];
 
   let heroPositionFrame;
+  let playbackAttemptPending = false;
+  const loopFadeDuration = 0.4;
+
+  const setHeroVideoSource = () => {
+    const sources = [...heroBackground.querySelectorAll("source")];
+    const selectedSource = sources.find((source) => (
+      !source.media || window.matchMedia(source.media).matches
+    ));
+
+    if (selectedSource && heroBackground.src !== selectedSource.src) {
+      heroBackground.src = selectedSource.src;
+      heroBackground.load();
+    }
+  };
 
   const getPositionSlope = (index, duration) => {
     const previousIndex = (index - 1 + heroPositionKeyframes.length) % heroPositionKeyframes.length;
@@ -30,10 +45,17 @@ if (heroBackground) {
   };
 
   const updateHeroPosition = () => {
-    if (!mobileNavigationQuery.matches || !heroBackground.duration) return;
+    if (!heroBackground.duration) return;
 
     const duration = heroBackground.duration;
     const time = heroBackground.currentTime % duration;
+    const distanceToLoopEdge = Math.min(time, duration - time);
+    const fadeProgress = Math.min(1, distanceToLoopEdge / loopFadeDuration);
+    const easedFadeProgress = fadeProgress * fadeProgress * (3 - 2 * fadeProgress);
+    if (heroLoopPoster) heroLoopPoster.style.opacity = String(1 - easedFadeProgress);
+
+    if (!mobileNavigationQuery.matches) return;
+
     let nextFrameIndex = heroPositionKeyframes.findIndex((frame) => frame.time >= time);
     if (nextFrameIndex === -1) nextFrameIndex = 0;
 
@@ -70,7 +92,7 @@ if (heroBackground) {
   };
 
   const startHeroPositionAnimation = () => {
-    if (mobileNavigationQuery.matches && !heroBackground.paused && heroPositionFrame === undefined) {
+    if (!heroBackground.paused && heroPositionFrame === undefined) {
       heroPositionFrame = requestAnimationFrame(animateHeroPosition);
     }
   };
@@ -83,17 +105,68 @@ if (heroBackground) {
     updateHeroPosition();
   };
 
+  const onHeroInteraction = () => {
+    attemptHeroPlayback();
+  };
+
+  const removeHeroInteractionListeners = () => {
+    window.removeEventListener("pointerdown", onHeroInteraction);
+    window.removeEventListener("touchstart", onHeroInteraction);
+    window.removeEventListener("keydown", onHeroInteraction);
+  };
+
+  const attemptHeroPlayback = () => {
+    if (!heroBackground.paused || playbackAttemptPending) return;
+
+    heroBackground.muted = true;
+    heroBackground.playsInline = true;
+    playbackAttemptPending = true;
+
+    const finishHeroPlayback = () => {
+      playbackAttemptPending = false;
+      removeHeroInteractionListeners();
+      startHeroPositionAnimation();
+    };
+
+    const playback = heroBackground.play();
+    if (!playback || typeof playback.then !== "function") {
+      if (!heroBackground.paused) finishHeroPlayback();
+      else playbackAttemptPending = false;
+      return;
+    }
+
+    playback.then(finishHeroPlayback).catch((error) => {
+      playbackAttemptPending = false;
+      if (error.name !== "NotAllowedError" && error.name !== "AbortError") {
+        console.error("Could not start the hero video.", error);
+      }
+    });
+  };
+
   heroBackground.addEventListener("play", startHeroPositionAnimation);
   heroBackground.addEventListener("pause", stopHeroPositionAnimation);
   heroBackground.addEventListener("loadedmetadata", updateHeroPosition);
+  heroBackground.addEventListener("loadeddata", attemptHeroPlayback);
+  heroBackground.addEventListener("canplay", attemptHeroPlayback);
+  window.addEventListener("pageshow", attemptHeroPlayback);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") attemptHeroPlayback();
+  });
+  window.addEventListener("pointerdown", onHeroInteraction);
+  window.addEventListener("touchstart", onHeroInteraction, { passive: true });
+  window.addEventListener("keydown", onHeroInteraction);
   mobileNavigationQuery.addEventListener("change", () => {
+    setHeroVideoSource();
     if (mobileNavigationQuery.matches) {
       startHeroPositionAnimation();
     } else {
-      stopHeroPositionAnimation();
+      updateHeroPosition();
     }
+    attemptHeroPlayback();
   });
+  setHeroVideoSource();
   updateHeroPosition();
+  attemptHeroPlayback();
   startHeroPositionAnimation();
 }
 
