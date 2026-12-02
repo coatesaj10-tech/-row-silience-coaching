@@ -644,10 +644,39 @@ h2 em {
 }
 
 .testimonials-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: 91px 0 88px;
+  background: var(--paper);
+}
+
+.testimonials-section::before,
+.testimonials-section::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.testimonials-section::before {
+  z-index: -1;
+  background: url("rowing-athletes.JPG") center / cover no-repeat;
+  filter: blur(10px);
+  opacity: .24;
+  transform: scale(1.04);
+}
+
+.testimonials-section::after {
   background:
     linear-gradient(rgba(207, 231, 243, .76), rgba(228, 244, 252, .82)),
-    url("rowing-athletes.JPG") center / 88% auto no-repeat;
+    url("rowing-athletes.JPG") center / 90% auto no-repeat;
+}
+
+.testimonials-section > .section-wrap {
+  position: relative;
+  z-index: 1;
 }
 
 .testimonials-heading {
@@ -2527,7 +2556,10 @@ h2 em {
 
   .testimonials-section {
     padding: 73px 0 66px;
-    background-size: auto, auto 88%;
+  }
+
+  .testimonials-section::after {
+    background-size: auto, auto 90%;
   }
 
   .testimonials-heading {
