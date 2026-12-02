@@ -757,6 +757,7 @@ h2 em {
 
 .testimonials-page main {
   min-height: calc(100vh - 120px);
+  padding-bottom: 140px;
 }
 
 .testimonials-page .testimonials-section {
@@ -784,7 +785,11 @@ h2 em {
 }
 
 .testimonials-page .testimonials-more {
-  justify-content: flex-start;
+  justify-content: flex-end;
+}
+
+.testimonials-page .home-book-bar {
+  display: flex;
 }
 
 .coaching-section {
@@ -2591,6 +2596,10 @@ h2 em {
 
   .testimonials-section {
     padding: 73px 0 66px;
+  }
+
+  .testimonials-page main {
+    padding-bottom: calc(230px + env(safe-area-inset-bottom));
   }
 
   .testimonials-section::after {
