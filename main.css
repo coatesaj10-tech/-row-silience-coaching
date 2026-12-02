@@ -2024,9 +2024,11 @@ h2 em {
   }
 
   .site-header {
+    position: relative;
     height: auto;
     min-height: 112px;
     flex-wrap: wrap;
+    align-items: center;
     row-gap: 8px;
     padding-top: 12px;
     padding-bottom: 10px;
@@ -2046,6 +2048,52 @@ h2 em {
     flex: 0 0 24px;
     width: 24px;
     height: 24px;
+  }
+
+  .mobile-menu-ready .menu-toggle {
+    display: inline-flex;
+    width: auto;
+    min-height: 40px;
+    justify-content: center;
+    padding: 9px 12px;
+    text-align: center;
+  }
+
+  .mobile-menu-ready .primary-navigation {
+    position: absolute;
+    top: calc(100% - 1px);
+    right: 5%;
+    left: auto;
+    z-index: 6;
+    width: min(280px, 90%);
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px;
+    border: 1px solid #d3e1e7;
+    background: var(--cream);
+    box-shadow: 0 12px 24px rgba(18, 63, 75, .16);
+  }
+
+  .mobile-menu-ready .primary-navigation.is-open {
+    display: flex;
+  }
+
+  .mobile-menu-ready .primary-navigation a {
+    flex: none;
+    justify-content: flex-start;
+    min-height: 42px;
+    padding: 11px 12px;
+    border: 0;
+    background: transparent;
+    color: var(--deep-green);
+  }
+
+  .mobile-menu-ready .primary-navigation a:hover {
+    background: #d3e8f2;
+    color: var(--deep-green);
+    transform: none;
   }
 
   .primary-navigation {
