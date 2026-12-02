@@ -645,12 +645,14 @@ h2 em {
 
 .testimonials-section {
   padding: 91px 0 88px;
-  background: var(--paper);
+  background:
+    linear-gradient(rgba(207, 231, 243, .76), rgba(228, 244, 252, .82)),
+    url("rowing-athletes.JPG") center / 88% auto no-repeat;
 }
 
 .testimonials-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 48px;
   margin: 43px 0 39px;
@@ -669,20 +671,6 @@ h2 em {
   color: var(--forest);
 }
 
-.testimonial-photo {
-  height: clamp(240px, 31vw, 360px);
-  margin: 0;
-  overflow: hidden;
-}
-
-.testimonial-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
-}
-
 .testimonial-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -696,7 +684,8 @@ h2 em {
   min-height: 210px;
   padding: 27px;
   border-top: 2px solid var(--gold);
-  background: var(--cream);
+  background: rgba(228, 244, 252, .9);
+  backdrop-filter: blur(2px);
 }
 
 .testimonial-card blockquote {
@@ -725,10 +714,6 @@ h2 em {
 
 .testimonials-page main {
   min-height: calc(100vh - 120px);
-}
-
-.testimonials-page .testimonials-heading {
-  grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr);
 }
 
 .testimonials-page .testimonials-heading h1 {
@@ -2542,6 +2527,7 @@ h2 em {
 
   .testimonials-section {
     padding: 73px 0 66px;
+    background-size: auto, auto 88%;
   }
 
   .testimonials-heading {
@@ -2583,11 +2569,6 @@ h2 em {
   .testimonial-grid {
     grid-template-columns: 1fr;
     gap: 13px;
-  }
-
-  .testimonial-photo {
-    height: auto;
-    aspect-ratio: 4 / 3;
   }
 
   .testimonial-card {
