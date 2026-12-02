@@ -25,13 +25,11 @@
         <span class="wordmark-hint">Click the logo to return to the main page</span>
       </span>
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-      <span>Menu</span>
-      <span class="menu-icon" aria-hidden="true">+</span>
-    </button>
     <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
       <a href="index.html#top">Main Page</a>
       <a href="about-us.html">About Us</a>
+      <a href="club-coaching.html">Club Coaching</a>
+      <a href="private-coaching.html">Private Coaching</a>
       <a href="index.html#training-plans">Training Plans</a>
       <a href="index.html#camps">The Camps</a>
     </nav>
@@ -80,14 +78,6 @@
         <p>Unless otherwise stated, all content published on this website, including text, images, graphics, logos, designs, videos and other materials, belongs to Row-silience or its respective licensors.</p>
         <p>You may not reproduce, modify, distribute, publish or commercially exploit any website content without obtaining prior written permission.</p>
         <p>All third-party trademarks and intellectual property remain the property of their respective owners.</p>
-
-        <h3>Copyright Notice</h3>
-        <p>&copy; 2026 Row-silience. All rights reserved.</p>
-        <p>All content on this website, including but not limited to text, images, graphics, logos, designs, videos and other materials, is the property of Row-silience, unless otherwise stated.</p>
-        <p>No part of this website may be copied, reproduced, distributed, modified, republished or used for commercial purposes without prior written permission from the copyright owner.</p>
-        <p>Unauthorised use, reproduction or distribution of any material from this website may constitute an infringement of copyright law.</p>
-        <p>Any third-party trademarks, logos or copyrighted materials featured on this website remain the property of their respective owners.</p>
-        <p>For permission to reproduce or use any content from this website, please contact us at <a href="mailto:coaches@row-silience.co.uk">coaches@row-silience.co.uk</a>.</p>
       </section>
 
       <section>
@@ -179,21 +169,8 @@
   </footer>
 
   <script>
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navigation = document.querySelector(".primary-navigation");
 
-    menuToggle.addEventListener("click", () => {
-      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
-      navigation.classList.toggle("is-open", !isExpanded);
-    });
 
-    navigation.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        menuToggle.setAttribute("aria-expanded", "false");
-        navigation.classList.remove("is-open");
-      }
-    });
 
     document.querySelector("#year").textContent = new Date().getFullYear();
   </script>

@@ -25,13 +25,11 @@
         <span class="wordmark-hint">Click the logo to return to the main page</span>
       </span>
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-      <span>Menu</span>
-      <span class="menu-icon" aria-hidden="true">+</span>
-    </button>
     <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
       <a href="index.html#top">Main Page</a>
       <a href="about-us.html">About Us</a>
+      <a href="club-coaching.html">Club Coaching</a>
+      <a href="private-coaching.html">Private Coaching</a>
       <a href="index.html#training-plans">Training Plans</a>
       <a href="index.html#camps">The Camps</a>
     </nav>
@@ -126,21 +124,8 @@
   </footer>
 
   <script>
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navigation = document.querySelector(".primary-navigation");
 
-    menuToggle.addEventListener("click", () => {
-      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
-      navigation.classList.toggle("is-open", !isExpanded);
-    });
 
-    navigation.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        menuToggle.setAttribute("aria-expanded", "false");
-        navigation.classList.remove("is-open");
-      }
-    });
 
     document.querySelector("#year").textContent = new Date().getFullYear();
   </script>

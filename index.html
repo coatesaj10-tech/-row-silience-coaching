@@ -25,13 +25,11 @@
         <span class="wordmark-hint">Click the logo to return to the main page</span>
       </span>
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-      <span>Menu</span>
-      <span class="menu-icon" aria-hidden="true">+</span>
-    </button>
     <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
       <a href="index.html#top">Main Page</a>
       <a href="about-us.html">About Us</a>
+      <a href="club-coaching.html">Club Coaching</a>
+      <a href="private-coaching.html">Private Coaching</a>
       <a href="#training-plans">Training Plans</a>
       <a href="#camps">The Camps</a>
     </nav>
@@ -111,16 +109,18 @@
 
     <section class="training-section club-coaching-section" aria-labelledby="club-coaching-title">
       <div class="section-wrap">
-        <div class="section-kicker"><span class="kicker-line"></span><span>CLUB COACHING · MASTERS PACKAGE</span></div>
+        <div class="section-kicker"><span class="kicker-line"></span><span>CLUB COACHING · GROUP SESSIONS</span></div>
         <div class="club-coaching-intro">
           <h2 id="club-coaching-title">Bring Row-silience<br><em>to your club.</em></h2>
           <div>
             <p>Looking to take your squad's performance to the next level? Row-silience offers tailored club coaching packages, delivered directly at your club.</p>
-            <p>You don't need the full package; on-water coaching can be booked on its own.</p>
+            <p>We coach your squad on the water to improve technique, crew coordination and performance.</p>
+            <p>Book on-water coaching on its own or choose a wider package with a tailored training plan. Individuals can also book a place in a private group session at Molesey Boat Club.</p>
           </div>
         </div>
         <div class="club-coaching-actions">
           <a class="button" href="club-coaching.html">Find out more</a>
+          <a class="button" href="private-coaching.html">Book a group session</a>
         </div>
       </div>
     </section>
@@ -129,8 +129,8 @@
       <div class="section-wrap">
         <div class="section-kicker section-kicker-light"><span class="kicker-line"></span><span>THE CAMP</span></div>
         <div class="camp-heading">
-          <h2>One camp.<br><em>Three days.</em></h2>
-          <p>Train at the iconic Eton Dorney, home of the 2012 Olympic rowing. Experience world-class water in an unforgettable setting.</p>
+          <h2>Future camps.<br><em>Next opportunities.</em></h2>
+          <p>Register your interest for camps at Molesey Boat Club or at your club. Hear first when new dates and details are announced.</p>
         </div>
         <div class="camp-grid">
           <article class="camp-card">
@@ -138,13 +138,12 @@
               <img class="camp-image" src="Dorney H1.JPG" alt="Dorney Lake with the Olympic bridge and rings">
             </figure>
             <div class="camp-card-body">
-              <div class="camp-card-top"><span>THREE DAYS — ETON DORNEY</span></div>
+              <div class="camp-card-top"><span>FUTURE CAMPS</span></div>
               <h3>Masters<br>Camp</h3>
-              <p class="camp-dates">25th–27th November</p>
-              <p class="camp-price">£335 per person</p>
-              <p>An open-level Masters camp for adult rowers of all experience levels. Train on the world-class waters of Eton Dorney with personalised small-group coaching for a maximum of 10 people, in singles and doubles only.</p>
+              <p class="camp-dates">At Molesey Boat Club or at your club</p>
+              <p>Interested in a future open-level Masters camp at Molesey Boat Club or at your club? Register your interest to hear about upcoming dates and availability.</p>
               <div class="camp-card-actions">
-                <a class="button" href="https://tally.so/r/J1dreY" target="_blank" rel="noopener noreferrer">Book camp now</a>
+                <a class="button" href="https://tally.so/r/9NBbrV" target="_blank" rel="noopener noreferrer">Register future camp interests</a>
                 <a class="button" href="camp-details.html#coaching">Find out more</a>
               </div>
             </div>
@@ -184,30 +183,17 @@
   </div>
 
   <div class="sticky-book-bar home-book-bar">
-    <a class="button" href="https://tally.so/r/J1dreY" target="_blank" rel="noopener noreferrer">
-      <strong>Book November Camp Now</strong>
-      <span>25th–27th November · Eton Dorney</span>
+    <a class="button" href="https://tally.so/r/9NBbrV" target="_blank" rel="noopener noreferrer">
+      <strong>Register Future Camp Interests</strong>
+      <span>At Molesey Boat Club or at your club</span>
     </a>
   </div>
 
   <script>
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navigation = document.querySelector(".primary-navigation");
     const cookieBanner = document.querySelector("#cookie-banner");
     const acceptCookiesButton = document.querySelector(".cookie-accept");
 
-    menuToggle.addEventListener("click", () => {
-      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
-      navigation.classList.toggle("is-open", !isExpanded);
-    });
 
-    navigation.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        menuToggle.setAttribute("aria-expanded", "false");
-        navigation.classList.remove("is-open");
-      }
-    });
 
     const hasAcceptedCookies = localStorage.getItem("row-silience-cookie-consent") === "accepted";
 

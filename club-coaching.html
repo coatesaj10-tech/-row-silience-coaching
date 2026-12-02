@@ -25,13 +25,11 @@
         <span class="wordmark-hint">Click the logo to return to the main page</span>
       </span>
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
-      <span>Menu</span>
-      <span class="menu-icon" aria-hidden="true">+</span>
-    </button>
     <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
       <a href="index.html#top">Main Page</a>
       <a href="about-us.html">About Us</a>
+      <a href="club-coaching.html" aria-current="page">Club Coaching</a>
+      <a href="private-coaching.html">Private Coaching</a>
       <a href="index.html#training-plans">Training Plans</a>
       <a href="index.html#camps">The Camps</a>
     </nav>
@@ -55,7 +53,7 @@
             <ul class="club-coaching-list">
               <li>
                 <strong>On-water coaching sessions</strong>
-                <p>Practical coaching at your club, focusing on rowing technique, boat handling, crew coordination and overall performance.</p>
+                <p>Practical coaching at your club, focusing on rowing technique, boat handling, crew coordination and overall performance. We can provide a coaching launch or coach by bike where suitable.</p>
               </li>
               <li>
                 <strong>Tailored training plan</strong>
@@ -81,7 +79,7 @@
               <p>Get in touch to discuss your squad, what you're looking to achieve and how we can build a package around your needs.</p>
               <div class="club-coaching-actions">
                 <a class="button" href="mailto:coaches@row-silience.co.uk">Email us</a>
-                <a class="button" href="tel:+447342929561">Call 07342 929561</a>
+                <a class="button" href="private-coaching.html">Book private coaching</a>
               </div>
             </section>
           </div>
@@ -109,21 +107,8 @@
   </footer>
 
   <script>
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navigation = document.querySelector(".primary-navigation");
 
-    menuToggle.addEventListener("click", () => {
-      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", String(!isExpanded));
-      navigation.classList.toggle("is-open", !isExpanded);
-    });
 
-    navigation.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        menuToggle.setAttribute("aria-expanded", "false");
-        navigation.classList.remove("is-open");
-      }
-    });
 
     document.querySelector("#year").textContent = new Date().getFullYear();
   </script>
