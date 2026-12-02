@@ -656,6 +656,7 @@ h2 em {
   margin: 43px 0 39px;
 }
 
+.testimonials-heading h1,
 .testimonials-heading h2 {
   margin: 0;
   color: var(--ink);
@@ -663,6 +664,7 @@ h2 em {
   letter-spacing: -.075em;
 }
 
+.testimonials-heading h1 em,
 .testimonials-heading h2 em {
   color: var(--forest);
 }
@@ -713,6 +715,28 @@ h2 em {
   color: #52666b;
   font-size: 12px;
   font-weight: 600;
+}
+
+.testimonials-more {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.testimonials-page main {
+  min-height: calc(100vh - 120px);
+}
+
+.testimonials-page .testimonials-heading {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr);
+}
+
+.testimonials-page .testimonials-heading h1 {
+  font-size: clamp(48px, 5.6vw, 72px);
+}
+
+.testimonials-page .testimonials-more {
+  justify-content: flex-start;
 }
 
 .coaching-section {
@@ -921,13 +945,45 @@ h2 em {
 }
 
 .private-coaching-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding-top: 70px;
   padding-bottom: 90px;
 }
 
+.private-coaching-section::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: rgba(228, 244, 252, .84);
+  content: "";
+  pointer-events: none;
+}
+
+.private-coaching-background {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  pointer-events: none;
+}
+
+.private-coaching-section > :not(.private-coaching-background) {
+  position: relative;
+  z-index: 2;
+}
+
 .private-coaching-heading {
   max-width: 760px;
-  margin-bottom: 38px;
+}
+
+.private-coaching-hero {
+  margin: 38px 0 42px;
 }
 
 .private-coaching-heading h1 {
@@ -940,7 +996,8 @@ h2 em {
   border-top: 1px solid #d3e1e7;
 }
 
-.session-option h2 {
+.session-option h2,
+.session-option h3 {
   margin: 0 0 8px;
 }
 
@@ -960,6 +1017,33 @@ h2 em {
 
 .booking-note {
   margin-top: 14px;
+}
+
+.private-group-sessions {
+  margin-top: 52px;
+  padding-top: 36px;
+  border-top: 1px solid #d3e1e7;
+}
+
+.private-group-sessions > h2 {
+  margin: 26px 0 12px;
+  font: 500 clamp(28px, 4vw, 40px)/1.1 var(--display);
+  letter-spacing: -.05em;
+}
+
+.private-group-sessions > p {
+  max-width: 700px;
+  line-height: 1.7;
+}
+
+.session-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.session-options .session-option {
+  min-width: 0;
 }
 
 @media (max-width: 820px) {
@@ -2466,8 +2550,34 @@ h2 em {
     margin: 37px 0 28px;
   }
 
+  .testimonials-heading h1,
   .testimonials-heading h2 {
     font-size: clamp(46px, 13vw, 55px);
+  }
+
+  .testimonials-page .testimonials-heading h1 {
+    font-size: clamp(46px, 13vw, 55px);
+  }
+
+  .private-coaching-hero {
+    margin: 30px 0 34px;
+  }
+
+  .session-options {
+    gap: 12px;
+  }
+
+  .session-options .session-option {
+    padding: 16px 0;
+  }
+
+  .session-options .session-option .button {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    padding: 12px 6px;
+    font-size: 10px;
+    text-align: center;
   }
 
   .testimonial-grid {
