@@ -5,16 +5,19 @@ const heroBackground = document.querySelector(".hero-background");
 const heroLoopPoster = document.querySelector(".hero-loop-poster");
 
 if (heroBackground) {
+  const heroLoopOffset = 0.3;
   const heroPositionKeyframes = [
     { time: 0, position: 44 },
     { time: 1.5, position: 30 },
     { time: 2.5, position: 32 },
     { time: 3.5, position: 50 }
-  ];
+  ].map((frame) => ({
+    ...frame,
+    time: (frame.time - heroLoopOffset + 5) % 5
+  })).sort((first, second) => first.time - second.time);
 
   let heroPositionFrame;
   let playbackAttemptPending = false;
-  const loopFadeDuration = 0.4;
 
   const setHeroVideoSource = () => {
     const sources = [...heroBackground.querySelectorAll("source")];
@@ -26,6 +29,13 @@ if (heroBackground) {
       heroBackground.src = selectedSource.src;
       heroBackground.load();
     }
+  };
+
+  const updateHeroPoster = () => {
+    if (!heroLoopPoster) return;
+
+    const hasVideoFrame = heroBackground.readyState >= 2;
+    heroLoopPoster.style.opacity = String(heroBackground.paused || !hasVideoFrame ? 1 : 0);
   };
 
   const getPositionSlope = (index, duration) => {
@@ -49,10 +59,6 @@ if (heroBackground) {
 
     const duration = heroBackground.duration;
     const time = heroBackground.currentTime % duration;
-    const distanceToLoopEdge = Math.min(time, duration - time);
-    const fadeProgress = Math.min(1, distanceToLoopEdge / loopFadeDuration);
-    const easedFadeProgress = fadeProgress * fadeProgress * (3 - 2 * fadeProgress);
-    if (heroLoopPoster) heroLoopPoster.style.opacity = String(1 - easedFadeProgress);
 
     if (!mobileNavigationQuery.matches) return;
 
@@ -144,9 +150,19 @@ if (heroBackground) {
   };
 
   heroBackground.addEventListener("play", startHeroPositionAnimation);
-  heroBackground.addEventListener("pause", stopHeroPositionAnimation);
-  heroBackground.addEventListener("loadedmetadata", updateHeroPosition);
-  heroBackground.addEventListener("loadeddata", attemptHeroPlayback);
+  heroBackground.addEventListener("playing", updateHeroPoster);
+  heroBackground.addEventListener("pause", () => {
+    stopHeroPositionAnimation();
+    updateHeroPoster();
+  });
+  heroBackground.addEventListener("loadedmetadata", () => {
+    updateHeroPosition();
+    updateHeroPoster();
+  });
+  heroBackground.addEventListener("loadeddata", () => {
+    updateHeroPoster();
+    attemptHeroPlayback();
+  });
   heroBackground.addEventListener("canplay", attemptHeroPlayback);
   window.addEventListener("pageshow", attemptHeroPlayback);
   document.addEventListener("visibilitychange", () => {
@@ -166,6 +182,7 @@ if (heroBackground) {
   });
   setHeroVideoSource();
   updateHeroPosition();
+  updateHeroPoster();
   attemptHeroPlayback();
   startHeroPositionAnimation();
 }
